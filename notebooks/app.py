@@ -32,6 +32,10 @@ try:
 except Exception:
     raise SystemExit("streamlit not installed.  pip install streamlit  (then: streamlit run app.py)")
 
+import sys as _sys
+if _sys.path[0] != ROOT:
+    _sys.path.insert(0, ROOT)
+
 from notebooks.forecast_engine import (
     forecast_bigtech_capex, project_us_demand, capex_to_grid_load, SCENARIOS,
 )
