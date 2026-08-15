@@ -5,7 +5,7 @@
 
 Big Tech's AI build-out (Microsoft, Google, Amazon, Meta) has driven an
 unprecedented surge in capital expenditure. This repository traces how that
-spending tracks — and plausibly drives — the first re-acceleration of US
+spending tracks  and plausibly drives  the first re-acceleration of US
 electricity demand in over a decade.
 
 Pipeline: **raw downloads → tidy clean → analysis → charts → dashboard.**
