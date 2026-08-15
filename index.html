@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI's Appetite for Power</title>
+<style>
+  :root { --bg:#0f1115; --fg:#e9edf2; --muted:#9aa5b1; --accent:#4dabf7; --panel:#171a21; --border:#262c36; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { padding:56px 20px 40px; text-align:center;
+           background:radial-gradient(1200px 400px at 50% -10%, #1b2230, var(--bg)); }
+  header h1 { margin:0 0 8px; font-size:clamp(28px,5vw,46px); letter-spacing:-.5px; }
+  header p { margin:0 auto; max-width:680px; color:var(--muted); }
+  main { max-width:1040px; margin:0 auto; padding:0 20px 80px; }
+  section { margin:48px 0; }
+  h2 { font-size:24px; border-bottom:1px solid var(--border); padding-bottom:10px; margin:0 0 18px; }
+  .lead { color:var(--muted); max-width:760px; }
+  figure { margin:0 0 28px; background:var(--panel); border:1px solid var(--border);
+           border-radius:14px; overflow:hidden; }
+  figure img { display:block; width:100%; height:auto; background:#fff; }
+  figcaption { padding:14px 18px; color:var(--muted); font-size:14.5px; }
+  figcaption b { color:var(--fg); }
+  .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:18px 0; }
+  .metric { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; }
+  .metric .n { font-size:26px; font-weight:700; color:var(--accent); }
+  .metric .l { color:var(--muted); font-size:13.5px; }
+  footer { border-top:1px solid var(--border); padding:30px 20px; text-align:center; color:var(--muted); font-size:13px; }
+  a { color:var(--accent); text-decoration:none; }
+  code { background:#1b1f27; padding:2px 6px; border-radius:6px; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>&#9889; AI's Appetite for Power</h1>
+  <p>Big Tech AI capital expenditure versus US electricity demand (2010&ndash;2025),
+     with a transparent forecast to 2030 and a look at the grid and decarbonization implications.</p>
+</header>
+<main>
+
+  <section>
+    <h2>Headline metrics</h2>
+    <div class="metrics">
+      <div class="metric"><div class="n">~$245B</div><div class="l">Big Tech capex (sum), latest full year</div></div>
+      <div class="metric"><div class="n">~4,000 TWh</div><div class="l">US electricity demand, latest year</div></div>
+      <div class="metric"><div class="n">~18%/yr</div><div class="l">Capex CAGR 2010&ndash;2025 (~14x in 15 yrs)</div></div>
+      <div class="metric"><div class="n">~3&ndash;4%</div><div class="l">Data-centre share of US grid by 2030 (base case)</div></div>
+    </div>
+    <p class="lead">The first sustained uptick in US electricity demand since the 2000s lines up
+       with hyperscaler capital spending. The charts below trace the story from the raw capex,
+       through a triangulated 2030 forecast, to the implied load on the grid and what it means
+       for the clean-energy build-out.</p>
+  </section>
+
+  <section>
+    <h2>1. The capex story</h2>
+    <figure>
+      <img src="figures/capex_bars.png" alt="Per-company capital expenditure" />
+      <figcaption><b>Capital expenditure by company.</b> Microsoft, Google, Amazon and Meta,
+        from SEC 10-K filings (PaymentsToAcquirePropertyPlantAndEquipment; Amazon uses
+        PaymentsToAcquireProductiveAssets). Series start at 2012/2015/2018 depending on the firm.</figcaption>
+    </figure>
+    <figure>
+      <img src="figures/capex_multiple.png" alt="Capex multiple vs 2010" />
+      <figcaption><b>Growth multiple.</b> Each company's capex relative to its 2010 baseline -
+        the sharpest accelerations post-2018 coincide with the generative-AI build-out.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. US electricity demand</h2>
+    <figure>
+      <img src="figures/us_demand.png" alt="US electricity demand 2010-2025" />
+      <figcaption><b>US demand re-accelerates.</b> After a decade of near-flat demand, the
+        last five years show the first sustained growth since the 2000s (Our World in Data energy master).</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Forecast to 2030</h2>
+    <figure>
+      <img src="figures/forecast_2030.png" alt="2030 capex forecast" />
+      <figcaption><b>Triangulated forecast.</b> A log-linear OLS trend (with Jones bias
+        correction and a 95% band) and an independent Holt damped-trend smoother bracket the
+        scenario envelope. The base case lands between the cautious and aggressive methods.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Grid impact</h2>
+    <figure>
+      <img src="figures/grid_impact.png" alt="Data-centre load vs US grid" />
+      <figcaption><b>From capex to grid load.</b> Capex x power-share, converted at a spend-per-MW
+        rate into capacity, then x 8,760h x utilization x PUE into annual TWh. Validated against the
+        empirical LBNL US data-centre load series (2014&ndash;2024): Big Tech's implied 2024 load sits
+        sensibly below the all-fleet figure because hyperscalers are a subset.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>5. Decarbonization stress test</h2>
+    <figure>
+      <img src="figures/low_carbon_share.png" alt="Low-carbon share of US generation" />
+      <figcaption><b>Low-carbon share of generation.</b> Renewables plus nuclear as a share of US
+        electricity (Our World in Data), climbing through the 2020s.</figcaption>
+    </figure>
+    <figure>
+      <img src="figures/decarb_stress.png" alt="AI load vs clean capacity additions" />
+      <figcaption><b>Can clean supply keep pace?</b> Annual AI-driven load additions compared with
+        low-carbon capacity additions - the 2023 emissions uptick was a capacity-timing gap, not a
+        generation shortfall.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>6. The association</h2>
+    <figure>
+      <img src="figures/correlation.png" alt="Capex vs demand correlation" />
+      <figcaption><b>Association, not causation.</b> Aggregate Big Tech capex correlates with US
+        demand growth (2018&ndash;2025, r=0.75, p=0.03) - an invitation to look closer, not proof of a mechanism.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Methodology &amp; caveats</h2>
+    <p class="lead">Capex: SEC EDGAR companyfacts (FY 10-K). US electricity: Our World in Data energy
+      master. Forecast: log-linear OLS triangulated with a Holt damped-trend smoother, then compounded
+      under a decelerating scenario schedule. Grid chain: capex x power-share to $ per MW to capacity
+      (MW) to x 8,760h x utilization x PUE to annual TWh. These are illustrative projections from
+      transparent assumptions, not company guidance or utility plans. Per-company capex also funds
+      non-AI capital. EIA retail prices and IEA global load are not yet merged (no key/account).</p>
+  </section>
+
+</main>
+<footer>
+  Open data: SEC EDGAR + Our World in Data. Built with Python, pandas, statsmodels and matplotlib.
+  Interactive version: deploy <code>notebooks/app.py</code> on Streamlit Community Cloud.
+</footer>
+</body>
+</html>
