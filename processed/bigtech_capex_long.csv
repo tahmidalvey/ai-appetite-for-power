@@ -1,0 +1,51 @@
+ticker,company,fiscal_year,capex_usd,capex_source_tag
+MSFT,MICROSOFT CORPORATION,2010,3182000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2011,3119000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2012,1977000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2013,2355000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2014,2305000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2015,4257000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2016,5485000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2017,5944000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2018,8343000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2019,8129000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2020,11632000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2021,13925000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2022,15441000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2023,20622000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2024,23886000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2025,28107000000,PaymentsToAcquirePropertyPlantAndEquipment
+MSFT,MICROSOFT CORPORATION,2026,44477000000,PaymentsToAcquirePropertyPlantAndEquipment
+GOOG,Alphabet Inc.,2015,7358000000,PaymentsToAcquirePropertyPlantAndEquipment
+GOOG,Alphabet Inc.,2016,11014000000,PaymentsToAcquirePropertyPlantAndEquipment
+GOOG,Alphabet Inc.,2017,9950000000,PaymentsToAcquirePropertyPlantAndEquipment
+GOOG,Alphabet Inc.,2018,10212000000,PaymentsToAcquirePropertyPlantAndEquipment
+GOOG,Alphabet Inc.,2019,13184000000,PaymentsToAcquirePropertyPlantAndEquipment
+GOOG,Alphabet Inc.,2020,25139000000,PaymentsToAcquirePropertyPlantAndEquipment
+GOOG,Alphabet Inc.,2021,23548000000,PaymentsToAcquirePropertyPlantAndEquipment
+GOOG,Alphabet Inc.,2022,22281000000,PaymentsToAcquirePropertyPlantAndEquipment
+GOOG,Alphabet Inc.,2023,24640000000,PaymentsToAcquirePropertyPlantAndEquipment
+GOOG,Alphabet Inc.,2024,31485000000,PaymentsToAcquirePropertyPlantAndEquipment
+GOOG,Alphabet Inc.,2025,32251000000,PaymentsToAcquirePropertyPlantAndEquipment
+AMZN,AMAZON COM INC,2018,7804000000,PaymentsToAcquireProductiveAssets
+AMZN,AMAZON COM INC,2019,11955000000,PaymentsToAcquireProductiveAssets
+AMZN,AMAZON COM INC,2020,13427000000,PaymentsToAcquireProductiveAssets
+AMZN,AMAZON COM INC,2021,16861000000,PaymentsToAcquireProductiveAssets
+AMZN,AMAZON COM INC,2022,40140000000,PaymentsToAcquireProductiveAssets
+AMZN,AMAZON COM INC,2023,61053000000,PaymentsToAcquireProductiveAssets
+AMZN,AMAZON COM INC,2024,63645000000,PaymentsToAcquireProductiveAssets
+AMZN,AMAZON COM INC,2025,52729000000,PaymentsToAcquireProductiveAssets
+META,"Meta Platforms, Inc.",2012,293000000,PaymentsToAcquirePropertyPlantAndEquipment
+META,"Meta Platforms, Inc.",2013,606000000,PaymentsToAcquirePropertyPlantAndEquipment
+META,"Meta Platforms, Inc.",2014,1235000000,PaymentsToAcquirePropertyPlantAndEquipment
+META,"Meta Platforms, Inc.",2015,1362000000,PaymentsToAcquirePropertyPlantAndEquipment
+META,"Meta Platforms, Inc.",2016,1831000000,PaymentsToAcquirePropertyPlantAndEquipment
+META,"Meta Platforms, Inc.",2017,2523000000,PaymentsToAcquirePropertyPlantAndEquipment
+META,"Meta Platforms, Inc.",2018,4491000000,PaymentsToAcquirePropertyPlantAndEquipment
+META,"Meta Platforms, Inc.",2019,6733000000,PaymentsToAcquirePropertyPlantAndEquipment
+META,"Meta Platforms, Inc.",2020,13915000000,PaymentsToAcquirePropertyPlantAndEquipment
+META,"Meta Platforms, Inc.",2021,15102000000,PaymentsToAcquirePropertyPlantAndEquipment
+META,"Meta Platforms, Inc.",2022,15163000000,PaymentsToAcquirePropertyPlantAndEquipment
+META,"Meta Platforms, Inc.",2023,18690000000,PaymentsToAcquirePropertyPlantAndEquipment
+META,"Meta Platforms, Inc.",2024,31186000000,PaymentsToAcquirePropertyPlantAndEquipment
+META,"Meta Platforms, Inc.",2025,27045000000,PaymentsToAcquirePropertyPlantAndEquipment

@@ -1,0 +1,31 @@
+# Kaggle dataset metadata (datapackage). Upload via:
+#   kaggle datasets init -p publish/
+#   kaggle datasets create -p publish/
+title: "AI's Appetite for Power — Big Tech Capex vs US Electricity Demand"
+id: <your-kaggle-username>/ai-appetite-for-power
+description: >
+  Reproducible dataset + pipeline tracing how Big Tech AI infrastructure capex
+  (SEC EDGAR) overlaps with US electricity demand re-acceleration (OWID),
+  2009-2026. Includes 8 charts and a Streamlit dashboard.
+license: cc-by-4.0
+resources:
+  - path: processed/bigtech_capex_wide.csv
+    description: Annual Big Tech capex ($B) by firm, FY 10-K.
+  - path: processed/bigtech_capex_long.csv
+    description: Long-format capex rows with source tag.
+  - path: processed/us_electricity.csv
+    description: US electricity demand / low-carbon mix, 1900-2025.
+  - path: processed/analysis_capex_vs_demand.csv
+    description: Merged capex vs US demand, 2009-2025.
+  - path: raw/owid_energy_master.csv
+    description: Source OWID energy master (CC-BY).
+  - path: raw/sec_*.json
+    description: Source SEC EDGAR companyfacts for MSFT/GOOG/AMZN/META.
+keywords:
+  - energy
+  - electricity
+  - data-centers
+  - ai
+  - capex
+  - sec-edgar
+  - our-world-in-data

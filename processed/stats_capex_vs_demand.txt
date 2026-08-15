@@ -1,0 +1,11 @@
+=== Big Tech total capex -> US electricity demand (2018-2025) ===
+n = 8
+Pearson r = 0.750  (p = 0.0322)
+OLS slope = 2.2892 TWh per $B capex  95% CI [0.2712, 4.3071]
+R-squared = 0.562   F p-value = 0.0322
+
+Per-company correlation with US demand (2018-2025):
+  MSFT  : r = 0.298 (p = 0.6266, n=5)
+  GOOG  : r = -0.287 (p = 0.6398, n=5)
+  AMZN  : r = 0.653 (p = 0.2320, n=5)
+  META  : r = -0.061 (p = 0.9220, n=5)

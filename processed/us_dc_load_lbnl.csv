@@ -1,0 +1,6 @@
+year,us_dc_load_twh,source,note
+2014,70,LBNL2024,fallback (manual verify against PDF)
+2018,77,LBNL2024,fallback (manual verify against PDF)
+2022,105,LBNL2024,fallback (manual verify against PDF)
+2023,120,LBNL2024,fallback (manual verify against PDF)
+2024,140,LBNL2024,fallback (manual verify against PDF)
