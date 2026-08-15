@@ -72,7 +72,7 @@ processed/  tidy frames: capex wide/long, us_electricity, analysis, stats
 notebooks/  01_clean, 02_analysis, 03_visualize, 04_stats,
             dashboard_core, app (Streamlit), fetch_eia/lbnl/iea/kaggle
 scripts/    fetch_sec.py (SEC EDGAR puller)
-figures/    8 PNGs (6 real, 2 are labeled placeholders pending EIA/LBNL/IEA)
+figures/    8 PNGs (all real; LBNL data-center load bundled, EIA/IEA pending)
 publish/    Kaggle dataset bundle + notebook wrapper + LinkedIn carousel draft
 ```
 
@@ -82,7 +82,9 @@ publish/    Kaggle dataset bundle + notebook wrapper + LinkedIn carousel draft
 
 - SEC capex tags differ by firm; Amazon uses `PaymentsToAcquireProductiveAssets`.
 - Per-company capex↔demand correlations (n=5) are exploratory.
-- EIA/LBNL/IEA/Kaggle-derived panels are not yet merged (external access gates).
+- LBNL 2024 US data-center load (2014-2024) is bundled as processed/us_dc_load_lbnl.csv
+  and anchors the grid-impact panel (LBNL figures are fallback estimates pending manual PDF verify).
+- EIA retail prices and IEA global load are not yet merged (no API key / account provided).
 
 ## License
 

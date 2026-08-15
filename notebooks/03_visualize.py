@@ -81,16 +81,8 @@ ax2.set_ylabel("Carbon intensity, gCO2/kWh", color="#8D6E63"); ax2.tick_params(a
 ax.set_title("US grid decarbonization trends, 2000-2023"); ax.set_xlabel("Year")
 save(fig, "fig4_grid_decarbonization.png")
 
-def stub(name, title, note):
-    fig, ax = plt.subplots(figsize=(9, 5))
-    ax.text(.5, .55, title, ha="center", va="center", fontsize=13, weight="bold")
-    ax.text(.5, .40, note, ha="center", va="center", fontsize=10, color="#a00")
-    ax.axis("off"); saveoff(fig, name)
-
-stub("fig5_lbnl_datacenter_load.png", "US data-center electricity load, 2014-2028",
-     "TODO: download LBNL 2024 report supporting file (Step 2, manual login)")
-stub("fig6_grid_price_strain.png", "Retail electricity price by state (EIA)",
-     "TODO: set EIA_API_KEY and run fetch_eia.py (Step 1)")
-stub("fig7_iea_global.png", "Global data-center demand, IEA",
-     "TODO: IEA account download (Step 3)")
-print("\nDone. Blocked figures are placeholders pending Steps 1-4.")
+# NOTE: data-center load (LBNL) and EIA/IEA panels now live in
+# notebooks/dashboard_core.py (fig_grid_impact.png, fig_decarb_stress.png), which
+# read processed/us_dc_load_lbnl.csv directly. No BLOCKED placeholders are emitted
+# by this legacy "Step 10" visualizer.
+print("\nDone. (Data-center load / EIA / IEA panels are in dashboard_core.py)")
