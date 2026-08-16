@@ -22,6 +22,22 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
+plt.rcParams.update({
+    "figure.facecolor": "#0b0b0f",
+    "axes.facecolor": "#14141b",
+    "savefig.facecolor": "#0b0b0f",
+    "axes.edgecolor": "#3a3a44",
+    "text.color": "#f5f5f7",
+    "axes.labelcolor": "#a1a1aa",
+    "xtick.color": "#a1a1aa",
+    "ytick.color": "#a1a1aa",
+    "grid.color": "#26262e",
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Helvetica Neue", "Arial", "DejaVu Sans"],
+    "axes.titlesize": 12,
+    "axes.titleweight": "bold",
+})
+
 warnings.filterwarnings("ignore")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,9 +56,94 @@ from notebooks.forecast_engine import (
     forecast_bigtech_capex, project_us_demand, capex_to_grid_load, SCENARIOS,
 )
 
+def apply_apple_theme():
+    """Apple-flavored glass UI: dark depth, spring micro-interactions, translucent
+    chrome, refined type, and reduced-motion / reduced-transparency / contrast
+    fallbacks (per the apple-design skill)."""
+    CSS = """
+    :root{
+      --bg-0:#0b0b0f; --bg-1:#14141b; --accent:#0a84ff;
+      --glass:rgba(28,28,36,0.55); --glass-strong:rgba(38,38,48,0.72);
+      --stroke:rgba(255,255,255,0.10); --text:#f5f5f7; --text-dim:#a1a1aa;
+      --spring:cubic-bezier(.34,1.56,.64,1); --ease:cubic-bezier(.32,.72,0,1);
+    }
+    html,body,.stApp{
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 82% -12%, rgba(10,132,255,.14), transparent 60%),
+        radial-gradient(1000px 700px at -8% 112%, rgba(191,90,242,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg-0), var(--bg-1)) fixed;
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+      -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+    }
+    .block-container{padding-top:1.6rem; max-width:1200px;}
+    .stApp h1,.stApp h2,.stApp h3{font-weight:700; letter-spacing:-.02em; line-height:1.12;}
+    .stApp h1{font-size:2.1rem;} .stApp h2{font-size:1.35rem;} .stApp h3{font-size:1.05rem;}
+    .stCaption{color:var(--text-dim)!important;}
+
+    /* translucent sidebar chrome */
+    [data-testid="stSidebar"]{
+      background:var(--glass)!important;
+      backdrop-filter:blur(20px) saturate(160%); -webkit-backdrop-filter:blur(20px) saturate(160%);
+      border-right:1px solid var(--stroke);
+    }
+    [data-testid="stSidebar"] .stMarkdown,[data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3{color:var(--text);}
+
+    /* glass metric cards with spring hover */
+    [data-testid="stMetric"]{
+      background:var(--glass)!important; backdrop-filter:blur(14px) saturate(150%);
+      -webkit-backdrop-filter:blur(14px) saturate(150%);
+      border:1px solid var(--stroke); border-radius:18px; padding:14px 16px;
+      box-shadow:0 8px 24px rgba(0,0,0,.28);
+      transition:transform .45s var(--spring), box-shadow .45s var(--spring);
+    }
+    [data-testid="stMetric"]:hover{transform:translateY(-3px); box-shadow:0 16px 36px rgba(0,0,0,.4);}
+    [data-testid="stMetricLabel"]{color:var(--text-dim)!important; font-size:.78rem; letter-spacing:.02em;}
+    [data-testid="stMetricValue"]{color:var(--text)!important; font-weight:700; letter-spacing:-.02em;}
+    [data-testid="stMetricDelta"]{color:var(--accent)!important;}
+
+    /* tabs */
+    [data-testid="stTabBar"] button{transition:transform .35s var(--spring), color .3s var(--ease); color:var(--text-dim);}
+    [data-testid="stTabBar"] button:hover{transform:translateY(-1px); color:var(--text);}
+    [data-testid="stTabBar"] button[aria-selected="true"]{color:var(--text);}
+
+    /* glass inputs + buttons */
+    .stButton>button,.stDownloadButton>button{
+      border-radius:12px; border:1px solid var(--stroke); color:var(--text);
+      background:var(--glass-strong)!important; backdrop-filter:blur(10px);
+      transition:transform .3s var(--spring), background .3s var(--ease);
+    }
+    .stButton>button:hover{transform:scale(1.02);}
+    .stSelectbox>div>div,.stTextInput>div>div>input,.stNumberInput>div>div>input{
+      border:1px solid var(--stroke)!important; border-radius:10px;
+      background:var(--glass)!important; color:var(--text)!important;
+    }
+    .stExpander{border:1px solid var(--stroke)!important; border-radius:14px;
+      background:var(--glass)!important; backdrop-filter:blur(12px);}
+    .stDataFrame{border-radius:14px; overflow:hidden;}
+
+    /* info/success boxes as tinted glass */
+    .stAlert{border-radius:14px; border:1px solid var(--stroke); backdrop-filter:blur(12px);}
+    .stInfo{background:rgba(10,132,255,.12)!important;}
+    .stSuccess{background:rgba(48,209,88,.12)!important;}
+    .stApp hr{border-color:var(--stroke);}
+
+    @media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important;} }
+    @media (prefers-reduced-transparency: reduce){
+      .stApp,[data-testid="stSidebar"],[data-testid="stMetric"],
+      .stButton>button,.stExpander,.stAlert{backdrop-filter:none!important; background:var(--bg-1)!important;}
+    }
+    @media (prefers-contrast: more){ :root{--stroke:rgba(255,255,255,.4); --text-dim:#e5e5ea;} }
+    """
+    st.markdown("<style>" + CSS + "</style>", unsafe_allow_html=True)
+
+
 st.set_page_config(page_title="AI's Appetite for Power", layout="wide", initial_sidebar_state="expanded")
 st.title("\u26a1 AI's Appetite for Power")
 st.caption("Big Tech AI capex vs US electricity demand (2010-2025) -- a reasoned 2030 forecast.")
+
+apply_apple_theme()
 
 # ----------------------------------------------------------------------
 # Load + tidy
@@ -167,7 +268,7 @@ with tab1:
     ax.plot(fy, fc["aggregate_point"], color="#C00000", lw=2.6, marker="s", label=f"Forecast ({scenario})")
     ax.fill_between(fy, fc["aggregate_lo"], fc["aggregate_hi"], color="#C00000", alpha=.15, label="95% band")
     ax.axvline(last_hist_year, color="#999", ls="--", lw=1)
-    ax.set_ylabel("Big Tech capex, USD billions", color="#555")
+    ax.set_ylabel("Big Tech capex, USD billions", color="#bcbcc4")
     ax2 = ax.twinx()
     ax2.plot(el_u["year"], el_u["electricity_demand"], color="#2E7D32", lw=2.6, marker="o", label="US demand")
     ax2.plot(fy, ud["point"], color="#2E7D32", lw=2, ls=":", marker="o", label="Demand (proj)")
