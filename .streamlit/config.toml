@@ -1,0 +1,15 @@
+# Streamlit theme -- minimalist light (editorial mono-warm)
+# Pairs with apply_minimalist_theme() in notebooks/app.py.
+[theme]
+base = "light"
+primaryColor = "#2F3437"          # charcoal accent (CTAs, active widgets)
+backgroundColor = "#F7F6F3"       # warm off-white canvas
+secondaryBackgroundColor = "#FFFFFF"  # panels / cards
+textColor = "#111111"             # near-black ink
+font = "sans serif"
+
+[server]
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
