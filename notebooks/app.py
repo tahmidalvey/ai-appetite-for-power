@@ -132,7 +132,7 @@ def apply_minimalist_theme():
 
 st.set_page_config(page_title="AI's Appetite for Power", layout="wide", initial_sidebar_state="expanded")
 st.title("AI's Appetite for Power")
-st.caption("Big Tech AI capex vs US electricity demand (2010-2025) -- a reasoned 2030 forecast.")
+st.caption("Big Tech AI capex vs US electricity demand (2010-2025). A reasoned 2030 forecast.")
 
 apply_minimalist_theme()
 
