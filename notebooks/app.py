@@ -23,19 +23,20 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 plt.rcParams.update({
-    "figure.facecolor": "#0b0b0f",
-    "axes.facecolor": "#14141b",
-    "savefig.facecolor": "#0b0b0f",
-    "axes.edgecolor": "#3a3a44",
-    "text.color": "#f5f5f7",
-    "axes.labelcolor": "#a1a1aa",
-    "xtick.color": "#a1a1aa",
-    "ytick.color": "#a1a1aa",
-    "grid.color": "#26262e",
+    "figure.facecolor": "#FFFFFF",
+    "axes.facecolor": "#FFFFFF",
+    "savefig.facecolor": "#FFFFFF",
+    "axes.edgecolor": "#EAEAEA",
+    "axes.linewidth": 1.0,
+    "text.color": "#2F3437",
+    "axes.labelcolor": "#787774",
+    "xtick.color": "#787774",
+    "ytick.color": "#787774",
+    "grid.color": "#EAEAEA",
     "font.family": "sans-serif",
     "font.sans-serif": ["Helvetica Neue", "Arial", "DejaVu Sans"],
     "axes.titlesize": 12,
-    "axes.titleweight": "bold",
+    "axes.titleweight": "normal",
 })
 
 warnings.filterwarnings("ignore")
@@ -56,94 +57,84 @@ from notebooks.forecast_engine import (
     forecast_bigtech_capex, project_us_demand, capex_to_grid_load, SCENARIOS,
 )
 
-def apply_apple_theme():
-    """Apple-flavored glass UI: dark depth, spring micro-interactions, translucent
-    chrome, refined type, and reduced-motion / reduced-transparency / contrast
-    fallbacks (per the apple-design skill)."""
+def apply_minimalist_theme():
+    """Editorial minimalist UI (per the minimalistic skill): warm monochrome
+    canvas, charcoal ink, serif headings, hairline 1px borders, muted pastel
+    accents, no gradients/heavy shadows, hairline dividers, subtle motion."""
+    link = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+            '<link href="https://fonts.googleapis.com/css2?family=Newsreader:'
+            'wght@500;600&display=swap" rel="stylesheet">')
     CSS = """
     :root{
-      --bg-0:#0b0b0f; --bg-1:#14141b; --accent:#0a84ff;
-      --glass:rgba(28,28,36,0.55); --glass-strong:rgba(38,38,48,0.72);
-      --stroke:rgba(255,255,255,0.10); --text:#f5f5f7; --text-dim:#a1a1aa;
-      --spring:cubic-bezier(.34,1.56,.64,1); --ease:cubic-bezier(.32,.72,0,1);
+      --bg:#F7F6F3; --surface:#FFFFFF; --border:#EAEAEA;
+      --ink:#111111; --ink-2:#2F3437; --muted:#787774;
+      --accent:#111111; --ease:cubic-bezier(0.16,1,0.3,1);
     }
     html,body,.stApp{
-      color:var(--text);
-      background:
-        radial-gradient(1200px 800px at 82% -12%, rgba(10,132,255,.14), transparent 60%),
-        radial-gradient(1000px 700px at -8% 112%, rgba(191,90,242,.10), transparent 55%),
-        linear-gradient(180deg, var(--bg-0), var(--bg-1)) fixed;
-      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
-      -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+      background:var(--bg); color:var(--ink-2);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+      -webkit-font-smoothing:antialiased; line-height:1.6;
     }
-    .block-container{padding-top:1.6rem; max-width:1200px;}
-    .stApp h1,.stApp h2,.stApp h3{font-weight:700; letter-spacing:-.02em; line-height:1.12;}
-    .stApp h1{font-size:2.1rem;} .stApp h2{font-size:1.35rem;} .stApp h3{font-size:1.05rem;}
-    .stCaption{color:var(--text-dim)!important;}
+    .block-container{padding-top:3rem; max-width:1180px;}
+    .stApp h1{
+      font-family:"Newsreader",Georgia,"Times New Roman",serif;
+      font-weight:600; letter-spacing:-0.02em; font-size:2.4rem; line-height:1.15; color:var(--ink);
+    }
+    .stApp h2,.stApp h3{
+      font-family:"Newsreader",Georgia,serif; font-weight:600; letter-spacing:-0.02em; color:var(--ink);
+    }
+    .stApp h2{font-size:1.5rem;} .stApp h3{font-size:1.15rem;}
+    .stCaption{color:var(--muted)!important;}
 
-    /* translucent sidebar chrome */
+    /* hairline sidebar */
     [data-testid="stSidebar"]{
-      background:var(--glass)!important;
-      backdrop-filter:blur(20px) saturate(160%); -webkit-backdrop-filter:blur(20px) saturate(160%);
-      border-right:1px solid var(--stroke);
+      background:var(--surface)!important; border-right:1px solid var(--border); padding:1.5rem 1.1rem;
     }
-    [data-testid="stSidebar"] .stMarkdown,[data-testid="stSidebar"] h1,
-    [data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3{color:var(--text);}
+    [data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3{color:var(--ink);}
+    [data-testid="stSidebar"] .stMarkdown{color:var(--ink-2);}
 
-    /* glass metric cards with spring hover */
+    /* flat metric cards, hairline border, subtle lift */
     [data-testid="stMetric"]{
-      background:var(--glass)!important; backdrop-filter:blur(14px) saturate(150%);
-      -webkit-backdrop-filter:blur(14px) saturate(150%);
-      border:1px solid var(--stroke); border-radius:18px; padding:14px 16px;
-      box-shadow:0 8px 24px rgba(0,0,0,.28);
-      transition:transform .45s var(--spring), box-shadow .45s var(--spring);
+      background:var(--surface)!important; border:1px solid var(--border); border-radius:10px; padding:16px 18px;
+      transition:transform .45s var(--ease), box-shadow .45s var(--ease);
     }
-    [data-testid="stMetric"]:hover{transform:translateY(-3px); box-shadow:0 16px 36px rgba(0,0,0,.4);}
-    [data-testid="stMetricLabel"]{color:var(--text-dim)!important; font-size:.78rem; letter-spacing:.02em;}
-    [data-testid="stMetricValue"]{color:var(--text)!important; font-weight:700; letter-spacing:-.02em;}
-    [data-testid="stMetricDelta"]{color:var(--accent)!important;}
+    [data-testid="stMetric"]:hover{transform:translateY(-2px); box-shadow:0 2px 8px rgba(0,0,0,0.04);}
+    [data-testid="stMetricLabel"]{color:var(--muted)!important; font-size:.74rem; letter-spacing:.04em; text-transform:uppercase;}
+    [data-testid="stMetricValue"]{color:var(--ink)!important; font-weight:600; letter-spacing:-0.02em;}
+    [data-testid="stMetricDelta"]{color:var(--muted)!important;}
 
-    /* tabs */
-    [data-testid="stTabBar"] button{transition:transform .35s var(--spring), color .3s var(--ease); color:var(--text-dim);}
-    [data-testid="stTabBar"] button:hover{transform:translateY(-1px); color:var(--text);}
-    [data-testid="stTabBar"] button[aria-selected="true"]{color:var(--text);}
+    /* tabs: text only, charcoal underline */
+    [data-testid="stTabBar"] button{color:var(--muted); border-radius:8px; transition:color .3s var(--ease);}
+    [data-testid="stTabBar"] button:hover{color:var(--ink);}
+    [data-testid="stTabBar"] button[aria-selected="true"]{color:var(--ink); border-bottom:2px solid var(--ink);}
 
-    /* glass inputs + buttons */
+    /* solid charcoal buttons, gentle press */
     .stButton>button,.stDownloadButton>button{
-      border-radius:12px; border:1px solid var(--stroke); color:var(--text);
-      background:var(--glass-strong)!important; backdrop-filter:blur(10px);
-      transition:transform .3s var(--spring), background .3s var(--ease);
+      border-radius:6px; border:1px solid var(--ink); color:#FFFFFF;
+      background:var(--accent)!important; transition:transform .3s var(--ease);
     }
-    .stButton>button:hover{transform:scale(1.02);}
+    .stButton>button:hover{transform:scale(0.98);}
     .stSelectbox>div>div,.stTextInput>div>div>input,.stNumberInput>div>div>input{
-      border:1px solid var(--stroke)!important; border-radius:10px;
-      background:var(--glass)!important; color:var(--text)!important;
+      border:1px solid var(--border)!important; border-radius:8px; background:var(--surface)!important; color:var(--ink-2)!important;
     }
-    .stExpander{border:1px solid var(--stroke)!important; border-radius:14px;
-      background:var(--glass)!important; backdrop-filter:blur(12px);}
-    .stDataFrame{border-radius:14px; overflow:hidden;}
-
-    /* info/success boxes as tinted glass */
-    .stAlert{border-radius:14px; border:1px solid var(--stroke); backdrop-filter:blur(12px);}
-    .stInfo{background:rgba(10,132,255,.12)!important;}
-    .stSuccess{background:rgba(48,209,88,.12)!important;}
-    .stApp hr{border-color:var(--stroke);}
+    .stExpander{border:1px solid var(--border)!important; border-radius:10px; background:var(--surface)!important;}
+    .stDataFrame{border:1px solid var(--border)!important; border-radius:10px; overflow:hidden;}
+    .stAlert{border:1px solid var(--border)!important; border-radius:10px;}
+    .stInfo{background:#F2F1EC!important; color:var(--ink-2)!important;}
+    .stSuccess{background:#EFF3EC!important; color:var(--ink-2)!important;}
+    .stApp hr{border-color:var(--border);}
 
     @media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important;} }
-    @media (prefers-reduced-transparency: reduce){
-      .stApp,[data-testid="stSidebar"],[data-testid="stMetric"],
-      .stButton>button,.stExpander,.stAlert{backdrop-filter:none!important; background:var(--bg-1)!important;}
-    }
-    @media (prefers-contrast: more){ :root{--stroke:rgba(255,255,255,.4); --text-dim:#e5e5ea;} }
     """
-    st.markdown("<style>" + CSS + "</style>", unsafe_allow_html=True)
+    st.markdown(link + "<style>" + CSS + "</style>", unsafe_allow_html=True)
 
 
 st.set_page_config(page_title="AI's Appetite for Power", layout="wide", initial_sidebar_state="expanded")
-st.title("\u26a1 AI's Appetite for Power")
+st.title("AI's Appetite for Power")
 st.caption("Big Tech AI capex vs US electricity demand (2010-2025) -- a reasoned 2030 forecast.")
 
-apply_apple_theme()
+apply_minimalist_theme()
 
 # ----------------------------------------------------------------------
 # Load + tidy
@@ -162,7 +153,7 @@ if capx is None or el is None:
 
 capx = capx.rename(columns={"fiscal_year": "year"})
 COMPANIES = ["MSFT", "GOOG", "AMZN", "META"]
-COLORS = {"MSFT": "#0078D4", "GOOG": "#EA4335", "AMZN": "#FF9900", "META": "#0668E1"}
+COLORS = {"MSFT": "#8FA9C4", "GOOG": "#C77F7F", "AMZN": "#CBB07F", "META": "#A491C2"}
 
 # Anchor: last COMPLETE year (all four companies present).
 capex_total = capx[["year"] + COMPANIES].copy()
@@ -190,7 +181,7 @@ FUTURE = np.arange(last_hist_year + 1, 2031)   # 2026..2030
 # ----------------------------------------------------------------------
 # Sidebar -- global assumptions (shared across tabs)
 # ----------------------------------------------------------------------
-st.sidebar.header("\U0001F6E0 Scenario & assumptions")
+st.sidebar.header("Scenario & assumptions")
 scenario = st.sidebar.selectbox(
     "2030 scenario",
     ["Base", "Conservative", "Bull", "Custom"],
@@ -238,9 +229,9 @@ share_2030 = float(g["share_grid"][-1] * 100)
 # Tabs
 # ----------------------------------------------------------------------
 tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
-    "\U0001F4CA Overview", "\U0001F52E Forecast 2030",
-    "\U0001F50C Grid impact", "\U0001F30D Decarb stress",
-    "\U0001F3ED Companies", "\U0001F4D6 Methodology",
+    "Overview", "Forecast 2030",
+    "Grid impact", "Decarb stress",
+    "Companies", "Methodology",
 ])
 
 # ===================== TAB 1: OVERVIEW =====================
@@ -263,17 +254,17 @@ with tab1:
     tot = complete.set_index("year")[COMPANIES].sum(axis=1)
     all_tot = capex_total.set_index("year")[COMPANIES].sum(axis=1)
     # history bars (complete years)
-    ax.bar(tot.index, tot.values, color="#d9d9d9", label="Big Tech capex (sum)")
+    ax.bar(tot.index, tot.values, color="#E3E0DB", label="Big Tech capex (sum)")
     # future forecast line (point + band)
-    ax.plot(fy, fc["aggregate_point"], color="#C00000", lw=2.6, marker="s", label=f"Forecast ({scenario})")
-    ax.fill_between(fy, fc["aggregate_lo"], fc["aggregate_hi"], color="#C00000", alpha=.15, label="95% band")
-    ax.axvline(last_hist_year, color="#999", ls="--", lw=1)
-    ax.set_ylabel("Big Tech capex, USD billions", color="#bcbcc4")
+    ax.plot(fy, fc["aggregate_point"], color="#C77F7F", lw=2.6, marker="s", label=f"Forecast ({scenario})")
+    ax.fill_between(fy, fc["aggregate_lo"], fc["aggregate_hi"], color="#C77F7F", alpha=.15, label="95% band")
+    ax.axvline(last_hist_year, color="#C9C7C2", ls="--", lw=1)
+    ax.set_ylabel("Big Tech capex, USD billions", color="#787774")
     ax2 = ax.twinx()
-    ax2.plot(el_u["year"], el_u["electricity_demand"], color="#2E7D32", lw=2.6, marker="o", label="US demand")
-    ax2.plot(fy, ud["point"], color="#2E7D32", lw=2, ls=":", marker="o", label="Demand (proj)")
-    ax2.plot(fy, g["annual_twh"], color="#6A1B9A", lw=2.4, marker="^", label=f"DC load ({scenario})")
-    ax2.set_ylabel("Electricity, TWh", color="#2E7D32")
+    ax2.plot(el_u["year"], el_u["electricity_demand"], color="#7FA98C", lw=2.6, marker="o", label="US demand")
+    ax2.plot(fy, ud["point"], color="#7FA98C", lw=2, ls=":", marker="o", label="Demand (proj)")
+    ax2.plot(fy, g["annual_twh"], color="#A491C2", lw=2.4, marker="^", label=f"DC load ({scenario})")
+    ax2.set_ylabel("Electricity, TWh", color="#7FA98C")
     ax.set_title("From a few billion to a power crunch: capex drives data-center load")
     h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
     ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=8, loc="upper left")
@@ -307,13 +298,13 @@ with tab2:
     with a1:
         fig, ax = plt.subplots(figsize=(9, 4.4))
         hist_tot = capex_total.set_index("year")[COMPANIES].sum(axis=1)
-        ax.plot(hist_tot.index, hist_tot.values, color="#333", lw=2.4, marker="o", label="History")
-        ax.plot(fy, fc["aggregate_point"], color="#C00000", lw=2.6, marker="s", label=f"Forecast ({scenario})")
-        ax.fill_between(fy, fc["aggregate_lo"], fc["aggregate_hi"], color="#C00000", alpha=.15, label="95% band")
+        ax.plot(hist_tot.index, hist_tot.values, color="#2F3437", lw=2.4, marker="o", label="History")
+        ax.plot(fy, fc["aggregate_point"], color="#C77F7F", lw=2.6, marker="s", label=f"Forecast ({scenario})")
+        ax.fill_between(fy, fc["aggregate_lo"], fc["aggregate_hi"], color="#C77F7F", alpha=.15, label="95% band")
         # triangulation overlay: Holt damped-trend (independent 2nd opinion)
-        ax.plot(fy, fc["aggregate_holt_point"], color="#1565C0", lw=1.6, ls="--", marker="x",
+        ax.plot(fy, fc["aggregate_holt_point"], color="#8FA9C4", lw=1.6, ls="--", marker="x",
                 label="Holt damped-trend (2nd opinion)")
-        ax.axvline(last_hist_year, color="#999", ls="--", lw=1)
+        ax.axvline(last_hist_year, color="#C9C7C2", ls="--", lw=1)
         ax.set_ylabel("USD billions"); ax.set_xlabel("Year")
         ax.legend(frameon=False, fontsize=8); ax.grid(alpha=.25)
         st.pyplot(fig)
@@ -356,14 +347,14 @@ with tab3:
     st.markdown("Capex \u00d7 power-share \u2192 $/MW \u2192 capacity (MW) \u2192 8760h \u00d7 util \u00d7 PUE \u2192 TWh. "
                 "Every lever is on the left.")
     fig, ax = plt.subplots(figsize=(11, 4.2))
-    ax.plot(fy, g["annual_twh"], color="#6A1B9A", lw=2.6, marker="o", label="Implied DC load (TWh)")
+    ax.plot(fy, g["annual_twh"], color="#A491C2", lw=2.6, marker="o", label="Implied DC load (TWh)")
     if lbnl is not None and len(lbnl):
-        ax.plot(lbnl["year"], lbnl["us_dc_load_twh"], color="#444", lw=1.8, marker="D",
+        ax.plot(lbnl["year"], lbnl["us_dc_load_twh"], color="#6B6B6B", lw=1.8, marker="D",
                 ls=":", label="LBNL actual national DC load")
     ax2 = ax.twinx()
-    ax2.plot(fy, g["share_grid"] * 100, color="#00897B", lw=2.4, ls="--", marker="s", label="% of US grid")
-    ax.set_ylabel("Data-center load, TWh", color="#6A1B9A")
-    ax2.set_ylabel("Share of US demand, %", color="#00897B")
+    ax2.plot(fy, g["share_grid"] * 100, color="#6FA89E", lw=2.4, ls="--", marker="s", label="% of US grid")
+    ax.set_ylabel("Data-center load, TWh", color="#A491C2")
+    ax2.set_ylabel("Share of US demand, %", color="#6FA89E")
     ax.set_xlabel("Year")
     h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
     ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=8, loc="upper left")
@@ -408,15 +399,15 @@ with tab4:
         f"more fossil burn?")
     fig, ax = plt.subplots(figsize=(11, 4.2))
     em = el_u[el_u["year"] >= 2005]
-    ax.plot(em["year"], em["low_carbon_share_elec"], color="#1565C0", lw=2.6, marker=".", label="Low-carbon share %")
-    ax.set_ylabel("Low-carbon share, %", color="#1565C0")
+    ax.plot(em["year"], em["low_carbon_share_elec"], color="#8FA9C4", lw=2.6, marker=".", label="Low-carbon share %")
+    ax.set_ylabel("Low-carbon share, %", color="#8FA9C4")
     ax2 = ax.twinx()
-    ax2.plot(em["year"], em["carbon_intensity_elec"], color="#B71C1C", lw=2.2, marker=".", label="Carbon intensity gCO2/kWh")
-    ax2.set_ylabel("Carbon intensity, gCO2/kWh", color="#B71C1C")
+    ax2.plot(em["year"], em["carbon_intensity_elec"], color="#C77F7F", lw=2.2, marker=".", label="Carbon intensity gCO2/kWh")
+    ax2.set_ylabel("Carbon intensity, gCO2/kWh", color="#C77F7F")
     ax3 = ax.twinx()
     ax3.spines["right"].set_position(("axes", 1.08))
-    ax3.plot(fy, g["annual_twh"], color="#6A1B9A", lw=2.2, ls="--", marker="^", label=f"New AI load ({scenario})")
-    ax3.set_ylabel("New AI load, TWh", color="#6A1B9A")
+    ax3.plot(fy, g["annual_twh"], color="#A491C2", lw=2.2, ls="--", marker="^", label=f"New AI load ({scenario})")
+    ax3.set_ylabel("New AI load, TWh", color="#A491C2")
     h1,l1=ax.get_legend_handles_labels(); h2,l2=ax2.get_legend_handles_labels(); h3,l3=ax3.get_legend_handles_labels()
     ax.legend(h1+h2+h3, l1+l2+l3, frameon=False, fontsize=8, loc="lower right")
     ax.grid(alpha=.25)
